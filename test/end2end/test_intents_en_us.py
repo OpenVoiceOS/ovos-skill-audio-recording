@@ -80,7 +80,7 @@ class TestStartRecordingIntent(TestCase):
             Message(f"{SKILL_ID}.activate", {}),
             Message("ovos.intent.matched",
                     {"skill_id": SKILL_ID,
-                     "intent_name": f"{SKILL_ID}:{intent_name}"}),
+                     "intent_name": intent_name}),
             Message("ovos.intent.handler.start",
                     {"skill_id": SKILL_ID, "intent_name": intent_name}),
             Message(f"{SKILL_ID}:{intent_name}", {}),

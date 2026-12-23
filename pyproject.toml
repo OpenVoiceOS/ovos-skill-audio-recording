@@ -30,7 +30,7 @@ end2end = [
     "ovoscope>=1.12.1a1",
     "ovos-m2v-pipeline>=0.37.3a1",
     "ovos-bus-client",
-    "ovos-core>=2.0.0a1",
+    "ovos-core>=3.7.23a1",
     "pytest>=5.2.4",
     "pytest-timeout>=2.0.0"
 ]
