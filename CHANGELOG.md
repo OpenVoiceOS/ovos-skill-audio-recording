@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.2a8](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/tree/0.7.2a8) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/compare/0.7.2a7...0.7.2a8)
+
+**Merged pull requests:**
+
+- test: expect the bare intent name in ovos.intent.matched [\#109](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/pull/109) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.2a7](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/tree/0.7.2a7) (2026-10-29)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/compare/0.7.2a6...0.7.2a7)
@@ -453,17 +461,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/compare/0.2.2a1...V0.2.2)
 
-**Merged pull requests:**
-
-- Release 0.2.2a1 [\#5](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/pull/5) ([github-actions[bot]](https://github.com/apps/github-actions))
-
 ## [0.2.2a1](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/tree/0.2.2a1) (2024-10-15)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/compare/V0.1.0...0.2.2a1)
-
-**Merged pull requests:**
-
-- fix:long description [\#4](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/pull/4) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [V0.1.0](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/tree/V0.1.0) (2024-09-02)
 
