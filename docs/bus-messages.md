@@ -46,7 +46,7 @@ It answers the `stop.ping` message of the skill with `skill.stop.pong`.
 | `ovos.stop` | The same action, for a global stop. |
 
 For a session that it marks as recording, the skill sends `recognizer_loop:record_stop` in the context of that session.
-For another session, the skill also sends `recognizer_loop:record_stop`, but not in the context of that session.
+For another session, the skill also sends `recognizer_loop:record_stop`, but in the context of the default session.
 The listener then ends its recording, if one runs.
 
 ---
