@@ -1,31 +1,71 @@
 # Audio Recording Skill
+<!-- agent-hint
+covers: what the skill does, install, sentences, the setting
+source: __init__.py, pyproject.toml, locale/en-US/intents/
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-This skill records audio to a file. It needs [ovos-dinkum-listener](https://github.com/OpenVoiceOS/ovos-dinkum-listener).
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill records your voice to an audio file.
+It needs [ovos-dinkum-listener](https://github.com/OpenVoiceOS/ovos-dinkum-listener).
+While a recording runs, the listener ignores the wake word and does no speech to text.
 
-## About
+## Install
 
-The skill records audio to a file and disables wake words and speech-to-text while it is active. It needs [ovos-dinkum-listener](https://github.com/OpenVoiceOS/ovos-dinkum-listener).
+```bash
+uv pip install --prerelease=allow ovos-skill-audio-recording
+```
 
-A similar skill, [OpenVoiceOS/ovos-skill-dictation](https://github.com/OpenVoiceOS/ovos-skill-dictation), saves text transcriptions instead of audio.
+Use `--prerelease=allow`, because the stable release on PyPI has fewer languages.
+Run the command in the environment that runs OpenVoiceOS.
+Then restart OpenVoiceOS.
+The skill needs no network.
 
-To avoid trapping a user in recording mode, you can configure a *stop hotword*. This special wake word only works during recording mode. When detected, it restores the listener to its default state. By default, no *stop hotword* is set.
+## What to say
 
-A recording started by this skill times out after 4 minutes. Change this limit with the `max_recording_seconds` setting.
+| You say | Result |
+| :--- | :--- |
+| "start recording" | A recording starts. The date and time are its title. |
+| "new recording" | A recording starts. |
+| "start an audio recording" | A recording starts. |
+| "start the voice recorder" | A recording starts. |
+| "record audio named meeting" | A recording starts with the title `meeting`. |
+| "new recording called interview" | A recording starts with the title `interview`. |
 
-If a `mycroft.stop` bus message arrives (for example, "stop" on the CLI), the skill takes dinkum out of recording mode, but only if this skill started the recording.
+The skill speaks no answer.
 
-Dinkum does not yet have a native, optional timeout that uses voice activity detection to stop a recording after a period of silence.
+Sentences in other languages: `pt-PT`: "começar gravação de áudio", `fr-FR`: "démarre un enregistrement audio",
+`de-DE`: "Starte eine Audioaufnahme". [Voice commands](docs/voice-commands.md) has more languages.
 
-## Examples
+A recording ends on the stop word, after a period of silence, at the time limit, or on a stop command.
+[Recording](docs/recording.md) tells you each way, and where the file goes.
 
-- "new recording"
-- "start recording"
-- "new recording named {file_name}"
+## Settings
 
-## Entity hints
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `max_recording_seconds` | `240` | The time limit of one recording, in seconds. |
 
-The skill ships `locale/<lang>/intents/name.entity`, a list of example recording titles ("voice memo", "meeting", "interview", ...) for the `{name}` slot in `start_recording.intent`. These are hints, not a closed list: any title you say, including one not on the list, still fills the slot and is used as the recording's file name; listed titles simply match with more confidence. `ovos-workshop` (>=9.5.0a1) registers every shipped `.entity` file automatically when the skill's language resources are loaded, so nothing needs to be configured for this.
+The settings file is `~/.config/mycroft/skills/ovos-skill-audio-recording.openvoiceos/settings.json`.
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Voice commands](docs/voice-commands.md) | Sentences, titles and languages |
+| [Recording](docs/recording.md) | How a recording ends, the stop word, the files |
+| [Bus messages](docs/bus-messages.md) | The messages that the skill sends and reads |
+| [OVOS technical manual: utility skills](https://openvoiceos.github.io/beta-technical-manual/skill-examples-utilities/) | This skill among the other utility skills |
+
+## Related skill
+
+[ovos-skill-dictation](https://github.com/OpenVoiceOS/ovos-skill-dictation) saves a text transcription instead of audio.
 
 ## Credits
 
 [NeonGecko](https://github.com/NeonGeckoCom/skill-audio-recording)
+
+## License
+
+[Apache-2.0](LICENSE)
