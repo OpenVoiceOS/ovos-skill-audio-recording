@@ -23,13 +23,17 @@ This page lists the messages of the skill on the OVOS messagebus.
 | `recognizer_loop:record_stop` | The skill marks the recording of that session as ended. |
 
 The skill keeps one recording state for each session.
-It does not read the `record_end` message of the listener.
+It does not read the message that the listener sends when a recording ends:
+`ovos.listener.record.ended`, with the legacy name `recognizer_loop:record_end`.
 After the stop word or the silence limit, the skill thus still marks the session as recording.
 The mark stays until a stop or the time limit.
 
 ## Stop messages
 
-`ovos-workshop` subscribes the skill to these messages.
+`ovos-workshop` 9.10.15a1 and later subscribes the skill to these messages.
+An earlier version reads `mycroft.stop` in place of `ovos.stop`.
+A version before 9.7.4a1 does not read `ovos.stop.ping`.
+It answers the `stop.ping` message of the skill with `skill.stop.pong`.
 
 | Message | What the skill does |
 | :--- | :--- |

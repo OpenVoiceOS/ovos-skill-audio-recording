@@ -36,21 +36,31 @@ The audio comes from the microphone of the device that runs `ovos-dinkum-listene
 | The time limit of the skill passes. | Skill |
 | A stop command arrives. | Skill |
 | A `recognizer_loop:record_stop` message arrives. | Listener |
+| A `mycroft.stop` message arrives (`ovos-dinkum-listener` 0.7.1a1 and later). | Listener |
 
 You cannot say a normal voice command during a recording, because the listener does no speech to text.
 
-A global stop ends a recording while this skill is loaded, also a recording that the skill did not start.
+While this skill is loaded, a global stop makes it send `recognizer_loop:record_stop`.
+This also ends a recording that the skill did not start.
 [Bus messages](bus-messages.md) gives the details.
 
 ## Stop word
 
 The listener checks a stop word only while it records.
-The `listener.stop_word` key in `mycroft.conf` names a `hotwords` entry. Its default is `stop_recording`.
+A `hotwords` entry with `"stopword": true` is a stop word.
 
-`ovos-config` 3.8.0a1 and later defines this entry, with the English phrases "stop recording" and "end recording".
-It uses the `ovos-ww-plugin-wakeforge-zeroshot` wake word plugin, with `ovos-ww-plugin-vosk` as the fallback.
-The stop word works only when one of these plugins is installed.
+`ovos-dinkum-listener` 0.11.0a1 and later enables the entry that the `listener.stop_word` key in `mycroft.conf` names,
+unless the entry has `"active": false`. The default of the key is `stop_recording`.
+An earlier listener does not read this key. It enables a stop word only when the entry has `"active": true`.
+
+`ovos-config` 3.8.0a1 and later defines the `stop_recording` entry, with the English phrases "stop recording" and "end recording".
+The entry has no `active` key.
 An earlier `ovos-config` defines no stop word.
+
+The `stop_recording` entry uses the `ovos-ww-plugin-wakeforge-zeroshot` plugin.
+The `ovos-ww-plugin-wakeforge` package, version 0.11.0a1 and later, provides this plugin.
+The fallback is the `stop_recording_vosk` entry, which uses the `ovos-ww-plugin-vosk` package.
+This stop word works only when one of these two packages is installed.
 
 ## Silence limit
 
@@ -76,7 +86,14 @@ Change the limit in the settings file of the skill,
 | `max_recording_seconds` | `240` | The time limit of one recording, in seconds. |
 
 The skill does not cancel this timer when a recording ends early.
-The timer of an earlier recording can thus end a later recording before its limit.
+All recordings share one timer name.
+
+The scheduler of `ovos-bus-client` 2.11.0a1 and later keeps one timer for each name.
+A later recording then replaces the timer, and the limit counts from the start of the later recording.
+The limit then applies only to the session of the later recording.
+
+An older scheduler keeps both timers.
+The timer of an earlier recording can then end a later recording of the same session before its limit.
 
 ## Files
 
