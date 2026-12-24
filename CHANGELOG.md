@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.2a9](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/tree/0.7.2a9) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/compare/0.7.2a8...0.7.2a9)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#111](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/pull/111) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.2a8](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/tree/0.7.2a8) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/compare/0.7.2a7...0.7.2a8)
@@ -429,10 +437,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/compare/V0.2.3a1...0.2.3)
 
-**Merged pull requests:**
-
-- Release 0.2.3a1 [\#8](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/pull/8) ([github-actions[bot]](https://github.com/apps/github-actions))
-
 ## [V0.2.3a1](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/tree/V0.2.3a1) (2024-11-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/compare/0.2.3a2...V0.2.3a1)
@@ -448,10 +452,6 @@
 ## [0.2.3a1](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/tree/0.2.3a1) (2024-10-18)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/compare/0.2.2...0.2.3a1)
-
-**Merged pull requests:**
-
-- fix:stop [\#7](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/pull/7) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.2](https://github.com/OpenVoiceOS/ovos-skill-audio-recording/tree/0.2.2) (2024-10-15)
 
